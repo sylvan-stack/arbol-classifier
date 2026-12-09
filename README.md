@@ -61,7 +61,7 @@ bin/arbol-classifier info
 
 ## Builds
 
-`arbol-builds build arbol-classifier` builds a numbered Build as `arbol-build.json` says: it syncs the tools, runs Ruff and mypy, and `scripts/package_build.py` puts the pinned standalone CPython, the program, its tests and its check scripts into the Build's folder. Then it runs three checks against the Build's own program:
+`scripts/build` builds a numbered Candidate as `arbol-build.json` says: it syncs the tools, runs Ruff and mypy, and `scripts/package_build.py` puts the pinned standalone CPython, the program, its tests and its check scripts into the Candidate's folder, `~/Builds/arbol-candidates/arbol-classifier/<build>/`. `scripts/install <candidate-folder>` makes the Candidate the Installed Build. A Build runs no tests. In a testing task the owner asks for, `scripts/check_build.py` runs three checks against a Build's own program:
 
 | Check | What it runs |
 |---|---|

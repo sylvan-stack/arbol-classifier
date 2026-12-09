@@ -95,7 +95,9 @@ def package(candidate: str | None) -> Path:
     executable = folder / ENTRY
     # -B: the program writes no file, not even Python's bytecode cache.
     executable.write_text(
-        '#!/bin/sh\ndirectory=${0%/*}\n[ "$directory" != "$0" ] || directory=.\n'
+        '#!/bin/sh\n# ~/.arbol/bin/arbol-classifier is a link to this file in the Installed Build.\n'
+        'entry=$0\n[ ! -L "$entry" ] || entry=$(readlink "$entry")\n'
+        'directory=${entry%/*}\n[ "$directory" != "$entry" ] || directory=.\n'
         'root=$(CDPATH= cd -- "$directory/.." && pwd -P) || exit 1\n'
         'exec "$root/runtime/python/bin/python3.14" -I -B "$root/bin/entry.py" "$@"\n', encoding="utf-8")
     executable.chmod(0o755)
